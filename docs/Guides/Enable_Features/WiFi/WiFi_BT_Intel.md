@@ -18,8 +18,9 @@
     - [Required Components](#required-components)
     - [OpenCore Configuration](#opencore-configuration)
     - [Applying OCLP Root Patches](#applying-oclp-root-patches)
-- [Intel Bluetooth](#intel-bluetooth)
+- [3. Intel Bluetooth](#3-intel-bluetooth)
   - [Required Kexts](#required-kexts)
+  - [Alternative: IntelBTUnified (Single-Kext Solution)](#alternative-intelbtunified-single-kext-solution)
   - [Required NVRAM Settings](#required-nvram-settings)
   - [Troubleshooting](#troubleshooting)
 - [Links](#links)
@@ -330,7 +331,7 @@ The root-patching process restores the Ventura wireless components required by t
 > 
 > This method uses a downgraded wireless stack. It is retained for compatibility with existing configurations, but the newer laobamac fork avoids this workaround.
 
-## Intel Bluetooth
+## 3. Intel Bluetooth
 
 ### Required Kexts
 
@@ -346,6 +347,33 @@ Kext | Note | `MinKernel` | `MaxKernel`
 **Screenshot**:
 
 <img width="1229" height="132" alt="btkexts" src="https://github.com/user-attachments/assets/c7c4ba75-df4d-4b9d-acc9-622eb899964b" />
+
+### Alternative: IntelBTUnified (Single-Kext Solution)
+
+[IntelBTUnified](https://github.com/laguillo/IntelBTUnified) combines `IntelBluetoothFirmware`, `IntelBTPatcher` and `BlueToolFixup` into a single kext.
+
+**Compatibility:** macOS Monterey 12 and newer. Check the project's supported device list and testing status before installation. The project is still experimental, and most supported controllers have not yet been extensively tested.
+
+**Advantages:**
+- Replaces three separate kexts with a single kext.
+- Bundles Intel Bluetooth firmware and the necessary patches for Apple's Bluetooth stack.
+- Avoids issues with macOS delta updates caused by the presence of `BlueToolFixup.kext`.
+- No Xcode required. Easy to build a custom kext containing only the firmware files needed for your Bluetooth controller.
+
+**Installation:**
+
+1. Download the prebuilt release or build a custom version using the [project's build instructions](https://github.com/laguillo/IntelBTUnified#building).
+2. Copy `IntelBTUnified.kext` to `EFI/OC/Kexts`.
+3. Add it to `Kernel -> Add` in your `config.plist`, immediately after `Lilu.kext`.
+4. Remove or disable the following kexts if previously installed:
+   - `IntelBluetoothFirmware.kext`
+   - `IntelBTPatcher.kext`
+   - `BlueToolFixup.kext`
+5. Save your configuration and reboot.
+
+> [!IMPORTANT]
+> 
+> Do not load IntelBTUnified alongside the original three kexts, as this would apply the Bluetooth patches twice.
 
 ### Required NVRAM Settings
 
