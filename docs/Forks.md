@@ -144,6 +144,12 @@ This is not a direct replacement, but an alternative for specific Broadcom Wi-Fi
 
 ## 🧩 Device Support
 
+### 🔐 Fingerprint Readers
+
+Project | Supported Hardware | Description
+--- | --- | ---
+[**ControlVault Fingerprint for macOS**](https://github.com/Amossella/controlvault-fingerprint-macos) | Dell ControlVault2 / Broadcom BCM5880 (`0a5c:5834`) | Experimental native fingerprint enrollment and authentication for compatible Dell fingerprint readers. Provides fingerprint verification, `sudo` authentication via PAM, screen unlocking and a GUI manager. Tested on a Dell Latitude 5580 running macOS Sequoia. Screen unlocking relies on password auto-typing rather than native Touch ID integration.
+
 ### 💾 SD Card Readers
 
 | Original Kext | Alternative | Improvements |
