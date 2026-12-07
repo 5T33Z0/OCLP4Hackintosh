@@ -55,9 +55,10 @@ Listed below are configuration guides for updating your OpenCore EFI and `config
 - [**Re-Enabling Legacy Broadcom Ethernet Controllers**](docs/Guides/Enable_Features/Ethernet/) (macOS 11–26)
 
 ### Wi-Fi and Bluetooth
-- [**Re-Enabbling Broadcom WiFi and BT in macOS Sonoma and newer**](/docs/Guides/Enable_Features/WiFi/WiFi_BT_Broadcom_Sonoma+.md)
-- [**Re-Enabling Atheros WiFi in macOS Sonoma and newer**](/docs/Guides/Enable_Features/WiFi/WiFi_Atheros_Sonoma+.md)
-- [**Using `AirportItlwm.kext` for Intel Wi-Fi in macOS Sequoia and Tahoe**](docs/Guides/Enable_Features/WiFi/AirportItlwm_Sequoia.md)
+
+- [**Atheros:** Re-Enabling WiFi in macOS Sonoma and newer](/docs/Guides/Enable_Features/WiFi/WiFi_Atheros_Sonoma+.md)
+- [**Broadcom:** Re-Enabling WiFi and BT in macOS Sonoma and newer](/docs/Guides/Enable_Features/WiFi/WiFi_BT_Broadcom_Sonoma+.md)
+- [**Intel:** Using `AirportItlwm.kext` for Wi-Fi in macOS Sequoia and Tahoe](docs/Guides/Enable_Features/WiFi/AirportItlwm_Sequoia.md)
 
 ### USB
 - [**Fixing `USBMap.kext` for macOS Tahoe**](docs/Guides/Enable_Features/USB/USB_Tahoe.md)
