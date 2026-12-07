@@ -58,6 +58,7 @@ Listed below are configuration guides for updating your OpenCore EFI and `config
 
 - [**Atheros:** Re-Enabling WiFi in macOS Sonoma and newer](/docs/Guides/Enable_Features/WiFi/WiFi_Atheros_Sonoma+.md)
 - [**Broadcom:** Re-Enabling WiFi and BT in macOS Sonoma and newer](/docs/Guides/Enable_Features/WiFi/WiFi_BT_Broadcom_Sonoma+.md)
+- [**Intel**: Enabling WiFi and Bluetooth in macOS High Sierra and newer ](/docs/Guides/Enable_Features/WiFi/WiFi_BT_Intel.md)
 - [**Intel:** Using `AirportItlwm.kext` for Wi-Fi in macOS Sequoia and Tahoe](docs/Guides/Enable_Features/WiFi/AirportItlwm_Sequoia.md)
 
 ### USB
