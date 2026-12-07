@@ -3,23 +3,23 @@
 **TABLE of CONTENTS**
 
 - [Overview](#overview)
-- [1. Intel Wi-Fi: macOS High Sierra – Sonoma](#1-intel-wi-fi-macos-high-sierra--sonoma)
+- [Intel Wi-Fi: macOS High Sierra to Sonoma](#intel-wi-fi-macos-high-sierra-to-sonoma)
   - [itlwm.kext vs. AirportItlwm.kext](#itlwmkext-vs-airportitlwmkext)
   - [Installation](#installation)
   - [Multiple macOS Versions](#multiple-macos-versions)
-- [2. Intel Wi-Fi: macOS Sequoia – Tahoe](#2-intel-wi-fi-macos-sequoia--tahoe)
+- [Intel Wi-Fi: macOS Sequoia and Tahoe](#intel-wi-fi-macos-sequoia-and-tahoe)
   - [Method 1: Native AirportItlwm (No Wi-Fi Root Patches Required)](#method-1-native-airportitlwm-no-wi-fi-root-patches-required)
     - [Supported macOS Versions](#supported-macos-versions)
     - [Installation](#installation-1)
     - [Migrating from a Root-Patched Installation](#migrating-from-a-root-patched-installation)
     - [Multiple macOS Versions](#multiple-macos-versions-1)
     - [Final Checks](#final-checks)
-    - [Optiional: Building itlwm and AirportItlwm from Source Code (requires Xcode)](#optiional-building-itlwm-and-airportitlwm-from-source-code-requires-xcode)
   - [Method 2: Traditional OCLP Root-Patch Method](#method-2-traditional-oclp-root-patch-method)
     - [Required Components](#required-components)
     - [OpenCore Configuration](#opencore-configuration)
     - [Applying OCLP Root Patches](#applying-oclp-root-patches)
-- [3. Intel Bluetooth](#3-intel-bluetooth)
+  - [Building itlwm and AirportItlwm from Source Code (optional, requires Xcode)](#building-itlwm-and-airportitlwm-from-source-code-optional-requires-xcode)
+- [Intel Bluetooth](#intel-bluetooth)
   - [Required Kexts](#required-kexts)
   - [Alternative: IntelBTUnified (Single-Kext Solution)](#alternative-intelbtunified-single-kext-solution)
   - [Required NVRAM Settings](#required-nvram-settings)
@@ -44,7 +44,7 @@ There are two approaches for restoring native Intel Wi-Fi support in macOS Sequo
 
 For Bluetooth, the OpenIntelWireless project provides [**IntelBluetoothFirmware**](https://github.com/OpenIntelWireless/IntelBluetoothFirmware). Additional support for Apple's Bluetooth stack is provided by `BlueToolFixup.kext` included in the [**BrcmPatchRAM**](https://github.com/acidanthera/BrcmPatchRAM) package of kexts.
 
-## 1. Intel Wi-Fi: macOS High Sierra – Sonoma
+## Intel Wi-Fi: macOS High Sierra to Sonoma
 
 The [OpenIntelWireless](https://github.com/OpenIntelWireless/itlwm) project provides two different drivers for Intel wireless cards:
 
@@ -152,7 +152,7 @@ Refer to the [OpenIntelWireless releases](https://github.com/OpenIntelWireless/i
 > 
 > Renaming kexts will affect update detection in tools like OCAT. You will have to download kext updates manually.
 
-## 2. Intel Wi-Fi: macOS Sequoia – Tahoe
+## Intel Wi-Fi: macOS Sequoia and Tahoe
 
 Apple's changes to the wireless framework in macOS Sequoia also affected `AirportItlwm.kext`, even though Apple never shipped Intel Wi-Fi cards in its Macs. As a result, the original OpenIntelWireless builds cannot be used directly in Sequoia and Tahoe. There are now two approaches to restoring native AirportItlwm support.
 
@@ -262,62 +262,6 @@ Before rebooting, verify the following:
 
 Reboot into macOS and check whether Wi-Fi is working. If you previously used `itlwm.kext`, you can also remove HeliPort from your login items if you no longer need it.
 
-#### Optiional: Building itlwm and AirportItlwm from Source Code (requires Xcode)
-
-If you want to compile itlwm yourself, you can follow the instructions below.
-
-> [!TIP]
-> 
-> I've also created a Python script ([**ilwm Slim Builder**](/docs/Guides/Enable_Features/WiFi/slim_itlwm)) which lets you build slimmed versions of Itlwm and AiportIlwm kexts.
-
-- Download the itlwm source code and extract it to your Downloads folder.
-- Open Terminal.
-- Navigate to the `itlwm-main` folder:
-
-  ```bash
-  cd ~/Downloads/itlwm-main
-  ```
-
-- Add the MacKernelSDK:
-
-  ```bash
-  git clone https://github.com/acidanthera/MacKernelSDK
-  ```
-
-- Delete the existing firmware binary (if present):
-
-  ```bash
-  rm include/FwBinary.cpp
-  ```
-
-- Build the firmware:
-
-  ```bash
-  xcodebuild -project itlwm.xcodeproj -target fw_gen -configuration Release -sdk macosx
-  ```
-
-- Build the kexts:
-
-  ```bash
-  xcodebuild -alltargets -configuration Release
-  ```
-
-This will compile `itlwm.kext` and the available `AirportItlwm.kext` variants for supported macOS versions, including Sequoia and Tahoe. The compiled kexts will be located in `~/Downloads/itlwm-main/build/Release`.
-
-- If you only want to compile AirportItlwm for Sequoia:
-
-  ```bash
-  xcodebuild -project itlwm.xcodeproj -scheme AirportItlwm-Sequoia \
-    -configuration Release ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO build
-  ```
-
-- If you only want to compile AirportItlwm for Tahoe:
-
-  ```bash
-  xcodebuild -project itlwm.xcodeproj -scheme AirportItlwm-Tahoe \
-    -configuration Release ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO build
-  ```
-
 ### Method 2: Traditional OCLP Root-Patch Method
 
 This method restores compatibility by replacing Apple's newer wireless components with older versions from macOS Ventura.
@@ -388,7 +332,63 @@ The root-patching process restores the Ventura wireless components required by t
 > 
 > This method uses a downgraded wireless stack. It is retained for compatibility with existing configurations, but the newer laobamac fork avoids this workaround.
 
-## 3. Intel Bluetooth
+### Building itlwm and AirportItlwm from Source Code (optional, requires Xcode)
+
+If you want to compile itlwm yourself, you can follow the instructions below.
+
+> [!TIP]
+> 
+> I've also created a Python script ([**ilwm Slim Builder**](/docs/Guides/Enable_Features/WiFi/slim_itlwm)) which lets you build slimmed versions of Itlwm and AiportIlwm kexts.
+
+- Download the itlwm source code and extract it to your Downloads folder.
+- Open Terminal.
+- Navigate to the `itlwm-main` folder:
+
+  ```bash
+  cd ~/Downloads/itlwm-main
+  ```
+
+- Add the MacKernelSDK:
+
+  ```bash
+  git clone https://github.com/acidanthera/MacKernelSDK
+  ```
+
+- Delete the existing firmware binary (if present):
+
+  ```bash
+  rm include/FwBinary.cpp
+  ```
+
+- Build the firmware:
+
+  ```bash
+  xcodebuild -project itlwm.xcodeproj -target fw_gen -configuration Release -sdk macosx
+  ```
+
+- Build the kexts:
+
+  ```bash
+  xcodebuild -alltargets -configuration Release
+  ```
+
+This will compile `itlwm.kext` and the available `AirportItlwm.kext` variants for supported macOS versions, including Sequoia and Tahoe. The compiled kexts will be located in `~/Downloads/itlwm-main/build/Release`.
+
+- If you only want to compile AirportItlwm for Sequoia:
+
+  ```bash
+  xcodebuild -project itlwm.xcodeproj -scheme AirportItlwm-Sequoia \
+    -configuration Release ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO build
+  ```
+
+- If you only want to compile AirportItlwm for Tahoe:
+
+  ```bash
+  xcodebuild -project itlwm.xcodeproj -scheme AirportItlwm-Tahoe \
+    -configuration Release ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO build
+  ```
+
+## Intel Bluetooth
 
 ### Required Kexts
 
