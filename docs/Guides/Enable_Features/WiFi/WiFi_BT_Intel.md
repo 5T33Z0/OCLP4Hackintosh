@@ -14,6 +14,7 @@
     - [Migrating from a Root-Patched Installation](#migrating-from-a-root-patched-installation)
     - [Multiple macOS Versions](#multiple-macos-versions-1)
     - [Final Checks](#final-checks)
+    - [Optiional: Building itlwm and AirportItlwm from Source Code (requires Xcode)](#optiional-building-itlwm-and-airportitlwm-from-source-code-requires-xcode)
   - [Method 2: Traditional OCLP Root-Patch Method](#method-2-traditional-oclp-root-patch-method)
     - [Required Components](#required-components)
     - [OpenCore Configuration](#opencore-configuration)
@@ -260,6 +261,62 @@ Before rebooting, verify the following:
 - [ ] Your EFI has been backed up?
 
 Reboot into macOS and check whether Wi-Fi is working. If you previously used `itlwm.kext`, you can also remove HeliPort from your login items if you no longer need it.
+
+#### Optiional: Building itlwm and AirportItlwm from Source Code (requires Xcode)
+
+If you want to compile itlwm yourself, you can follow the instructions below.
+
+> [!TIP]
+> 
+> I've also created a Python script ([**ilwm Slim Builder**](/docs/Guides/Enable_Features/WiFi/slim_itlwm)) which lets you build slimmed versions of Itlwm and AiportIlwm kexts.
+
+- Download the itlwm source code and extract it to your Downloads folder.
+- Open Terminal.
+- Navigate to the `itlwm-main` folder:
+
+  ```bash
+  cd ~/Downloads/itlwm-main
+  ```
+
+- Add the MacKernelSDK:
+
+  ```bash
+  git clone https://github.com/acidanthera/MacKernelSDK
+  ```
+
+- Delete the existing firmware binary (if present):
+
+  ```bash
+  rm include/FwBinary.cpp
+  ```
+
+- Build the firmware:
+
+  ```bash
+  xcodebuild -project itlwm.xcodeproj -target fw_gen -configuration Release -sdk macosx
+  ```
+
+- Build the kexts:
+
+  ```bash
+  xcodebuild -alltargets -configuration Release
+  ```
+
+This will compile `itlwm.kext` and the available `AirportItlwm.kext` variants for supported macOS versions, including Sequoia and Tahoe. The compiled kexts will be located in `~/Downloads/itlwm-main/build/Release`.
+
+- If you only want to compile AirportItlwm for Sequoia:
+
+  ```bash
+  xcodebuild -project itlwm.xcodeproj -scheme AirportItlwm-Sequoia \
+    -configuration Release ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO build
+  ```
+
+- If you only want to compile AirportItlwm for Tahoe:
+
+  ```bash
+  xcodebuild -project itlwm.xcodeproj -scheme AirportItlwm-Tahoe \
+    -configuration Release ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO build
+  ```
 
 ### Method 2: Traditional OCLP Root-Patch Method
 
