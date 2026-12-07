@@ -56,6 +56,7 @@ Below is an incomplete list of actively maintained alternatives to existing kext
 | [**NootedRed**](https://github.com/ChefKissInc/NootedRed) | N/A (new driver) | Vega-based APUs (GCN 5) | Patches Apple's AMD graphics drivers to enable graphics acceleration on unsupported AMD Vega integrated GPUs, including those found in Raven Ridge, Picasso, Renoir, Cezanne, and Barcelo APUs. Experimental and under active development. |
 | [**CarrizoRed**](https://github.com/CL0utM4N/CarrizoRed) | N/A (new driver) | GCN 3 (GFX8) APUs | Experimental graphics support for older AMD GCN 3 (GFX8) APUs using Apple's Polaris drivers. Targets Carrizo, Bristol Ridge, and Stoney Ridge. Currently experimental, with demonstrated functionality limited to Stoney Ridge; Carrizo and Bristol Ridge remain untested. |
 | [**KaberiRed**](https://github.com/CL0utM4N/KaberiRed) | N/A (new driver) | AMD GCN 2 (Bonaire) | Adapts Apple's GCN 2 drivers for AMD Kabini, Mullins and Kaveri APUs. |
+| [**NootRX**](https://git.chefkiss.dev/AppleHax/NootRX) | N/A (new kext) | AMD RDNA 2 (Navi 21 / 22 / 23) | Lilu plugin providing support for unsupported AMD RDNA 2 discrete GPUs in macOS by patching Apple's existing AMD graphics drivers. Experimental; the project describes itself as almost fully functional, but compatibility and stability may vary. |
 
 ### 🟦 Intel
 
