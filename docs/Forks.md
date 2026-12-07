@@ -48,15 +48,23 @@ Below is an incomplete list of actively maintained alternatives to existing kext
 
 ### 🟥 AMD
 
+#### GPU
+
 | Original Kext | Alternative | GPU Type / Generation | Description |
 | --- | --- | --- | --- |
 | [**Cobalt64**](https://github.com/Almosst-DEV/Cobalt64) | N/A (new driver) | AMD RDNA 4 (Navi 48 / RX 9070 XT) | Experimental native macOS graphics driver for unsupported AMD Radeon GPUs. Combines a custom IOKit kernel driver, a port of Mesa's RADV Vulkan driver and a Metal-on-Vulkan translation layer to provide display output and Metal acceleration. Demonstrated a GPU-composited macOS desktop across three displays on an RX 9070 XT. Currently in preview; application compatibility, display modes and hardware video decoding remain works in progress. Not recommended for everyday use yet. |
-| [**RedNavi**](https://github.com/Helemen7/RedNavi) | N/A (new driver) | RDNA 3 (Navi 32) | Native macOS display driver for AMD Radeon RX 7800 XT. ⚠️ Research prototype, not a driver you can install and use.|
+| [**AMDRadeonRDNA4**](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext) | N/A (new kext) | AMD RDNA 4 (Navi 48 / Navi 44) | Experimental Lilu plugin providing native macOS graphics support for AMD RDNA 4 GPUs. Implements its own display engine, Metal driver and accelerator, with support for OpenGL, Vulkan (MoltenVK / Mesa RADV), hardware video decoding and encoding, HDR, variable refresh rates and multi-display configurations. Tested primarily on the RX 9070 XT under macOS Tahoe; RX 9070 and RX 9060 XT have also seen testing, with varying levels of support. Requires Lilu 1.7.1 or newer and additional SIP/AMFI configuration. |
+| [**RedNavi**](https://github.com/Helemen7/RedNavi) | N/A (new driver) | RDNA 3 (Navi 32) | Native macOS display driver for AMD Radeon RX 7800 XT. ⚠️ Research prototype, not a driver you can install and use. |
 | [**AMD RDNA 3 macOS Driver**](https://github.com/luuumi-dev/amd-rdna3-macos-driver) | N/A (new driver) | RDNA 3 (Navi 3x) | Work-in-progress driver for AMD RDNA 3 GPUs, aiming to enable graphics acceleration in macOS. Experimental; full graphics acceleration and Metal support are not yet established. |
+| [**NootRX**](https://git.chefkiss.dev/AppleHax/NootRX) | N/A (new kext) | AMD RDNA 2 (Navi 21 / 22 / 23) | Lilu plugin providing support for unsupported AMD RDNA 2 discrete GPUs in macOS by patching Apple's existing AMD graphics drivers. Experimental; the project describes itself as almost fully functional, but compatibility and stability may vary. |
+
+#### APU
+
+| Original Kext | Alternative | GPU Type / Generation | Description |
+| --- | --- | --- | --- |
 | [**NootedRed**](https://github.com/ChefKissInc/NootedRed) | N/A (new driver) | Vega-based APUs (GCN 5) | Patches Apple's AMD graphics drivers to enable graphics acceleration on unsupported AMD Vega integrated GPUs, including those found in Raven Ridge, Picasso, Renoir, Cezanne, and Barcelo APUs. Experimental and under active development. |
 | [**CarrizoRed**](https://github.com/CL0utM4N/CarrizoRed) | N/A (new driver) | GCN 3 (GFX8) APUs | Experimental graphics support for older AMD GCN 3 (GFX8) APUs using Apple's Polaris drivers. Targets Carrizo, Bristol Ridge, and Stoney Ridge. Currently experimental, with demonstrated functionality limited to Stoney Ridge; Carrizo and Bristol Ridge remain untested. |
 | [**KaberiRed**](https://github.com/CL0utM4N/KaberiRed) | N/A (new driver) | AMD GCN 2 (Bonaire) | Adapts Apple's GCN 2 drivers for AMD Kabini, Mullins and Kaveri APUs. |
-| [**NootRX**](https://git.chefkiss.dev/AppleHax/NootRX) | N/A (new kext) | AMD RDNA 2 (Navi 21 / 22 / 23) | Lilu plugin providing support for unsupported AMD RDNA 2 discrete GPUs in macOS by patching Apple's existing AMD graphics drivers. Experimental; the project describes itself as almost fully functional, but compatibility and stability may vary. |
 
 ### 🟦 Intel
 
