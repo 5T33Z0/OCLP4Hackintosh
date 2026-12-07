@@ -167,7 +167,7 @@ Project | Supported Hardware | Description
 
 | Original Kext | Alternative | Platform / Hardware | Description |
 |---|---|---|---|
-| [**VoodooI2C**](https://github.com/VoodooI2C/VoodooI2C) | [**VoodooI2C_APIC**](https://github.com/amane1234/VoodooI2C_APIC) | Intel I²C controllers | Fork enabling APIC interrupt pins above `0x2F`, addressing systems where BIOS-locked GPIO pads prevent conventional GPIO pinning. Includes additional I2C transfer and controller error-handling fixes. |
+| [**VoodooI2C**](https://github.com/VoodooI2C/VoodooI2C) | [**VoodooI2C_APIC**](https://github.com/amane1234/VoodooI2C_APIC) | Intel I²C controllers | Fork enabling APIC interrupt pins above `0x2F`, addressing systems where BIOS-locked GPIO pads prevent conventional GPIO pinning. Includes additional I²C transfer and controller error-handling fixes. |
 
 ---
 
