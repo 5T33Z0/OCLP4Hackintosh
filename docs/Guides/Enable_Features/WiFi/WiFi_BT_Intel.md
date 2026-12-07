@@ -486,13 +486,13 @@ If Bluetooth is not working after adding the two kexts, do the following:
 
 ## References
 
-- [OpenIntelWireless/itlwm](https://github.com/OpenIntelWireless/itlwm)
-- [OpenIntelWireless/IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware)
-- [OpenIntelWireless/HeliPort](https://github.com/OpenIntelWireless/HeliPort)
-- [laobamac/itlwm](https://github.com/laobamac/itlwm)
-- [laobamac/OCLP-Mod](https://github.com/laobamac/OCLP-Mod)
-- [Acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM)
-- [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
+- [OpenIntelWireless/itlwm](https://github.com/OpenIntelWireless/itlwm) – Itlwm and AirportItlwm kexts for Intel wireless cards
+- [laobamac/itlwm](https://github.com/laobamac/itlwm) – macOS Sequoia and Tahoe-compatible fork of itlwm
+- [OpenIntelWireless/IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) – Intel Bluetooth firmware kext
+- [laguillo/IntelBTUnified](https://github.com/laguillo/IntelBTUnified) – Fork combining Intel Wi-Fi tethering, Intel Bluetooth firmware and BlueToolFixup into a single kext
+- [joshcalvert47/HeliPort](https://github.com/joshcalvert47/HeliPort) – App for connecting to Wi-Fi access points when using `itlwm.kext`
+- [Acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) – Contains BlueToolFixup
+- [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) – Post-Install utility for patching macOS 12+ on unsupported Macs
 
 ## Credits
 
