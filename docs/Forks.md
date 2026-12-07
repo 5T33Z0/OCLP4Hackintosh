@@ -163,11 +163,11 @@ Project | Supported Hardware | Description
 | --- | --- | --- |
 | [**UVCProbeFix**](https://www.insanelymac.com/forum/topic/363309-uvcprobefix-for-macos-tahoe-fix-broken-usb-webcam-video-and-black-screen-on-hackintosh/) | N/A (new kext) | Experimental fix for USB UVC webcams that are detected by macOS Tahoe but produce a black screen because of malformed UVC PROBE/COMMIT negotiation. Source code is not publicly provided. |
 
-### Trackpad Support (I2C)
+### Trackpad Support (I²C)
 
 | Original Kext | Alternative | Platform / Hardware | Description |
 |---|---|---|---|
-| [**VoodooI2C**](https://github.com/VoodooI2C/VoodooI2C) | [**VoodooI2C_APIC**](https://github.com/amane1234/VoodooI2C_APIC) | Intel I2C controllers | Fork enabling APIC interrupt pins above `0x2F`, addressing systems where BIOS-locked GPIO pads prevent conventional GPIO pinning. Includes additional I2C transfer and controller error-handling fixes. |
+| [**VoodooI2C**](https://github.com/VoodooI2C/VoodooI2C) | [**VoodooI2C_APIC**](https://github.com/amane1234/VoodooI2C_APIC) | Intel I²C controllers | Fork enabling APIC interrupt pins above `0x2F`, addressing systems where BIOS-locked GPIO pads prevent conventional GPIO pinning. Includes additional I2C transfer and controller error-handling fixes. |
 
 ---
 
