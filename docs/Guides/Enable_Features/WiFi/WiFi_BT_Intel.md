@@ -463,7 +463,7 @@ Change the following Settings in **`NVRAM/Add/7C436110-AB2A-4BBB-A880-FE41995C9F
 	- **Key**: `bluetoothExternalDongleFailed`
   	- **Type:** `Data`
   	- **Value:** `00`
-- **Optional**: Change `csr-active-config` to `03080000`, if your system requires Root Patches by OCLP, otherwise leave it at `00000000´.
+- **Optional**: Change `csr-active-config` to `03080000`, if your system requires Root Patches by OCLP, otherwise leave it at `00000000`.
 - **Optional**: Add `-amfipassbeta` to `boot-args` if `AMFIPass.kext` is not loaded.
 
 **Screenshot:**
