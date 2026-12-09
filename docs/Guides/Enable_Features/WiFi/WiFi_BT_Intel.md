@@ -14,7 +14,8 @@
     - [Migrating from a Root-Patched Installation](#migrating-from-a-root-patched-installation)
     - [Multiple macOS Versions](#multiple-macos-versions-1)
     - [Final Checks](#final-checks)
-  - [Method 2: Traditional OCLP Root-Patch Method](#method-2-traditional-oclp-root-patch-method)
+   - [Experimental kext: ForbiddenItlwm (AirDrop Support)](#experimental-kext-forbiddenitlwm-airdrop-support)
+   - [Method 2: Traditional OCLP Root-Patch Method](#method-2-traditional-oclp-root-patch-method)
     - [Required Components](#required-components)
     - [OpenCore Configuration](#opencore-configuration)
     - [Applying OCLP Root Patches](#applying-oclp-root-patches)
@@ -261,6 +262,25 @@ Before rebooting, verify the following:
 - [ ] Your EFI has been backed up?
 
 Reboot into macOS and check whether Wi-Fi is working. If you previously used `itlwm.kext`, you can also remove HeliPort from your login items if you no longer need it.
+
+### Experimental kext: ForbiddenItlwm (AirDrop Support)
+
+[ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) is an experimental fork of `AirportItlwm` that adds **AWDL (Apple Wireless Direct Link)** support, enabling AirDrop between Intel Wi-Fi-equipped Hackintoshes and Apple devices.
+
+**Features:**
+- AirDrop support over Intel Wi-Fi.
+- Handoff and Universal Clipboard.
+- Normal Wi-Fi connectivity remains active during AirDrop transfers.
+- Uses Apple's native Wi-Fi stack without requiring OCLP Wi-Fi root patches.
+
+**Important considerations:**
+- Experimental beta software; kernel panics and boot failures are possible.
+- Requires a dedicated build matching the installed macOS version and build.
+- Hardware compatibility is limited and should be checked before installation.
+- Requires the accompanying `BTLEAdvFixup.kext` for Bluetooth LE advertising.
+- Existing OCLP Modern Wireless root patches must be reverted.
+
+See the project's [installation guide](https://github.com/retropineaple/ForbiddenItlwm/blob/main/docs/INSTALL.md) for compatibility information, required kexts and installation instructions.
 
 ### Method 2: Traditional OCLP Root-Patch Method
 
